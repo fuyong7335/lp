@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本音に気づいて、自分を生きる講座</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #e8b4c0;
+      --pink-light: #f7edf0;
+      --pink-dark: #c8889a;
+      --brown: #4a3f3f;
+      --brown-light: #7a686e;
+      --cream: #fdf8f9;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      background: var(--cream);
+      color: var(--brown);
+      line-height: 1.9;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(160deg, #fdf0f3 0%, #f7edf0 50%, #fdf8f9 100%);
+      padding: 80px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(232,180,192,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,180,192,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--pink-dark);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      color: var(--pink-dark);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--brown-light);
+      line-height: 2;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--pink);
+      margin: 0 auto 40px;
+    }
+
+    /* セクション共通 */
+    .section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--pink-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* こんな方へ */
+    .for-who {
+      background: var(--white);
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--brown);
+      line-height: 1.8;
+      padding: 16px 20px;
+      background: var(--pink-light);
+      border-radius: 12px;
+      border-left: 3px solid var(--pink);
+    }
+
+    .check-list li::before {
+      content: '✦';
+      color: var(--pink-dark);
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.8rem;
+    }
+
+    /* 講座内容 */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(120,90,100,0.06);
+    }
+
+    .step-num {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--pink);
+      flex-shrink: 0;
+      line-height: 1;
+      width: 40px;
+      text-align: center;
+    }
+
+    .step-content h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .step-content p {
+      font-size: 0.9rem;
+      color: var(--brown-light);
+      line-height: 1.8;
+    }
+
+    /* 変化 */
+    .change-bg {
+      background: linear-gradient(160deg, #fdf0f3 0%, #f7edf0 100%);
+    }
+
+    .change-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .change-list li {
+      font-size: 0.95rem;
+      color: var(--brown);
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 12px;
+      line-height: 1.8;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .change-list li::before {
+      content: '→';
+      color: var(--pink-dark);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* プロフィール */
+    .profile {
+      background: var(--white);
+    }
+
+    .profile-card {
+      background: var(--pink-light);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .profile-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(120,90,100,0.15);
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .profile-title {
+      font-size: 0.8rem;
+      color: var(--pink-dark);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .profile-text {
+      font-size: 0.9rem;
+      color: var(--brown-light);
+      line-height: 2;
+      text-align: left;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(160deg, #fdf0f3 0%, #f7edf0 100%);
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .cta p {
+      font-size: 0.9rem;
+      color: var(--brown-light);
+      margin-bottom: 40px;
+      line-height: 2;
+    }
+
+    .btn-line {
+      display: inline-block;
+      background: #06C755;
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 18px 40px;
+      border-radius: 999px;
+      font-family: inherit;
+      transition: 0.2s ease;
+      box-shadow: 0 8px 24px rgba(6,199,85,0.25);
+    }
+
+    .btn-line:hover {
+      background: #05b34c;
+      transform: translateY(-2px);
+    }
+
+    .btn-note {
+      font-size: 0.8rem;
+      color: var(--brown-light);
+      margin-top: 16px;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.8rem;
+      color: #bbb;
+      background: var(--cream);
+    }
+
+    /* アニメーション */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1, .hero-sub {
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .hero-sub { animation-delay: 0.2s; opacity: 0; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 50px; }
+      .step { flex-direction: column; gap: 12px; }
+      .step-num { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <p class="hero-label">COACHING PROGRAM</p>
+    <h1>本音に気づいたあなたが、<br><span>自分を生きる</span>ための、<br>次の一歩。</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">
+      本音に気づいて、自分を生きる講座<br>
+      ── 他人軸から自分軸へ ──
+    </p>
+  </div>
+
+  <!-- こんな方へ -->
+  <div class="for-who">
+    <div class="section">
+      <p class="section-label">FOR WHO</p>
+      <h2>こんな気持ち、<br>ありませんか？</h2>
+      <ul class="check-list">
+        <li>人の顔色を気にして、本当の気持ちを後回しにしてきた</li>
+        <li>「ちゃんとしなきゃ」と頑張りすぎて、疲れてしまっている</li>
+        <li>自分がどうしたいのか、わからなくなってきた</li>
+        <li>誰かに嫌われることが怖くて、言いたいことが言えない</li>
+        <li>本を読んで「私のことかもしれない」と感じた</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 講座内容 -->
+  <div>
+    <div class="section">
+      <p class="section-label">PROGRAM</p>
+      <h2>4つのステップで、<br>本音に戻る</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>自分の「殻」を観察する</h3>
+            <p>心の周りにある殻を責めずに眺めます。守ってきたものほど、いきなり壊さなくて大丈夫です。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>感情の「裏と表」を抱きしめる</h3>
+            <p>ネガティブな感情も自分の一部。どちらかを正すのではなく、両方を抱えていいんです。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>日常の「小さな選択」を自分でする</h3>
+            <p>大きな決断より先に、日常の小さな選択を取り戻します。小さくていいんです。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>自分だけの「好き」を育てる</h3>
+            <p>評価されるためじゃない「好き」を育てること。心が静かにほどける感覚を大事にします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 受講後の変化 -->
+  <div class="change-bg">
+    <div class="section">
+      <p class="section-label">CHANGE</p>
+      <h2>こんな変化が<br>生まれていきます</h2>
+      <ul class="change-list">
+        <li>「これでいいのかな」という迷いが少しずつ減っていく</li>
+        <li>人の顔色より、自分の感覚を信じられるようになる</li>
+        <li>断ることへの罪悪感が和らいでいく</li>
+        <li>自分の「好き」や「心地よい」を感じられるようになる</li>
+        <li>誰かの正解ではなく、自分の納得で選べるようになる</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- プロフィール -->
+  <div class="profile">
+    <div class="section">
+      <p class="section-label">PROFILE</p>
+      <h2>講師について</h2>
+      <div class="profile-card">
+        <img src="アイコン.png" alt="Yukie" class="profile-icon">
+        <p class="profile-name">Yukie</p>
+        <p class="profile-title">コーチ・ネイルサロンオーナー・著者</p>
+        <p class="profile-text">
+          18年の接客経験を持つネイルサロンオーナー。<br>
+          長年「いいひと」でいることで自分を見失ってきた経験から、他人軸から自分軸へ移行するコーチング手法を確立。<br><br>
+          著書「いいひとでいたかった」（Kindle出版）を通じて、同じ悩みを持つ40〜50代女性に寄り添っている。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>まず、LINEで<br>つながってみてください。</h2>
+    <p>
+      まずは個別にお話ししませんか。<br>
+      LINEでお気軽にどうぞ。
+    </p>
+    <a href="https://lin.ee/T9yKL6i" class="btn-line">📩 LINEで話しかける</a>
+    <p class="btn-note" style="margin-top: 16px;">登録は無料です。いつでも解除できます。</p>
+  </div>
+
+  <footer>
+    © 本音に気づいて、自分を生きる講座
+  </footer>
+
+</body>
+</html>
